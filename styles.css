@@ -1,0 +1,356 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #000000;
+    color: #ffffff;
+    margin: 0;
+    padding: 20px;
+}
+.container {
+    max-width: 900px;
+    margin: auto;
+    background: #1c1c1c;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+}
+h1, h2, h3 { 
+    text-align: center; 
+    color: #ffffff; 
+}
+.tabla-scroll {
+    overflow-x: auto;
+}
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+}
+th, td {
+    border: 1px solid #333333;
+    padding: 12px 8px;
+    text-align: center;
+    position: relative;
+    color: #ffffff;
+}
+th { 
+    background-color: #2b2b2b;
+    color: #ffffff; 
+}
+.costo {
+    position: absolute;
+    top: 4px;
+    right: 6px;
+    font-size: 0.78em;
+    color: #c850f2;
+    font-weight: bold;
+}
+.asignacion-celda {
+    font-size: 1.15em;
+    font-weight: bold;
+    color: #ffffff;
+    margin-top: 8px;
+    display: inline-block;
+}
+.celda-activa {
+    background-color: #2e1d36;
+}
+.celda-ficticia {
+    background-color: #26221c;
+}
+.btn-resolver {
+    display: block;
+    width: 240px;
+    margin: 25px auto;
+    background-color: #c850f2;
+    color: white;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    text-align: center;
+}
+.btn-resolver:hover { background-color: #a838d0; }
+.btn-secundario {
+    background-color: #333333;
+    color: #ffffff;
+    border: 1px solid #c850f2;
+    padding: 8px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+.btn-secundario:hover {
+    background-color: #c850f2;
+}
+/* Botón Imprimir / PDF estilo captura de referencia */
+.barra-acciones-pdf {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+    flex-wrap: wrap;
+}
+.btn-imprimir-pdf {
+    background-color: #1d4ed8;
+    color: #ffffff;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+.btn-imprimir-pdf:hover {
+    background-color: #1e40af;
+}
+#resultados {
+    display: none;
+    margin-top: 20px;
+    padding: 20px;
+    background-color: #252525;
+    border-left: 5px solid #c850f2;
+    color: #ffffff;
+}
+.info-estudiante {
+    margin-top: 20px;
+    margin-bottom: 25px;
+    padding: 20px;
+    background-color: #252525;
+    border: 1px solid #c850f2;
+    border-radius: 5px;
+}
+.info-estudiante p { 
+    margin: 5px 0; 
+    font-size: 18px; 
+    color: #ffffff;
+}
+/* Sección de imagen y controles de matriz */
+.seccion-foto {
+    background-color: #252525;
+    border: 1px dashed #c850f2;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 25px;
+    text-align: center;
+}
+.texto-ayuda {
+    font-size: 0.9em;
+    color: #cccccc;
+}
+.controles-foto, .controles-matriz {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin: 12px 0;
+}
+#vista-previa {
+    display: none;
+    max-width: 100%;
+    max-height: 220px;
+    margin: 12px auto 0;
+    border-radius: 6px;
+    border: 1px solid #c850f2;
+}
+#estado-ocr {
+    color: #c850f2;
+    font-weight: bold;
+    min-height: 20px;
+}
+/* Casillas editables */
+.input-nombre {
+    width: 75px;
+    background-color: #1c1c1c;
+    color: #ffffff;
+    border: 1px solid #555;
+    border-radius: 4px;
+    text-align: center;
+    font-weight: bold;
+    padding: 4px;
+}
+.input-costo {
+    width: 50px;
+    background-color: #2b2b2b;
+    color: #c850f2;
+    border: 1px solid #444;
+    border-radius: 4px;
+    text-align: center;
+    font-weight: bold;
+    padding: 5px;
+}
+.input-od, .input-dim {
+    width: 60px;
+    background-color: #2b2b2b;
+    color: #ffffff;
+    border: 1px solid #c850f2;
+    border-radius: 4px;
+    text-align: center;
+    font-weight: bold;
+    padding: 5px;
+}
+.bloque-paso {
+    background-color: #1c1c1c;
+    border: 1px solid #333333;
+    border-radius: 8px;
+    padding: 18px;
+    margin-bottom: 20px;
+}
+.bloque-optimo {
+    border: 2px solid #c850f2;
+}
+.etiqueta-balance {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 5px;
+    background-color: #2e1d36;
+    border: 1px solid #c850f2;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+/* Esquema PL y Tarifas/Informe de Resultado */
+.esquema-pl {
+    background-color: #151515;
+    border: 1px solid #c850f2;
+    border-radius: 8px;
+    padding: 16px;
+    margin: 15px 0;
+}
+.esquema-pl p {
+    margin: 8px 0;
+    line-height: 1.5;
+}
+.formula-linea {
+    font-family: 'Consolas', 'Courier New', monospace;
+    background-color: #252525;
+    padding: 6px 10px;
+    border-radius: 5px;
+    display: block;
+    margin: 6px 0;
+    color: #f3c6ff;
+}
+.informe-resultado {
+    background-color: #181818;
+    border-left: 4px solid #c850f2;
+    border-radius: 6px;
+    padding: 16px;
+    margin-top: 15px;
+}
+.informe-resultado ul {
+    margin: 8px 0;
+    padding-left: 22px;
+}
+.informe-resultado li {
+    margin: 6px 0;
+}
+/* Botón de luz encendida / apagada */
+#btn-tema {
+    display: block;
+    margin: 0 auto 20px auto;
+    padding: 10px 20px;
+    background-color: #c850f2;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+}
+/* Modo claro (Luz encendida) */
+body.tema-claro {
+    background-color: #e5e5e5;
+    color: #222222;
+}
+body.tema-claro .container,
+body.tema-claro #resultados,
+body.tema-claro .info-estudiante,
+body.tema-claro .seccion-foto,
+body.tema-claro .bloque-paso,
+body.tema-claro .esquema-pl,
+body.tema-claro .informe-resultado {
+    background-color: #ffffff;
+    color: #222222;
+    border-color: #c850f2;
+}
+body.tema-claro .formula-linea {
+    background-color: #f3e1fb;
+    color: #4a0e63;
+}
+body.tema-claro h1, body.tema-claro h2, body.tema-claro h3,
+body.tema-claro td, body.tema-claro p, body.tema-claro strong,
+body.tema-claro li, body.tema-claro label, body.tema-claro .asignacion-celda {
+    color: #222222;
+}
+body.tema-claro th {
+    background-color: #dddddd;
+    color: #000000;
+}
+body.tema-claro .celda-activa {
+    background-color: #f3e1fb;
+}
+body.tema-claro .celda-ficticia {
+    background-color: #fff3cd;
+}
+body.tema-claro .etiqueta-balance {
+    background-color: #f3e1fb;
+    color: #222222;
+}
+body.tema-claro .input-nombre,
+body.tema-claro .input-costo,
+body.tema-claro .input-od,
+body.tema-claro .input-dim {
+    background-color: #f7f7f7;
+    color: #111111;
+}
+/* Estilos de impresión para PDF limpio */
+@media print {
+    body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        padding: 0 !important;
+    }
+    .container {
+        max-width: 100% !important;
+        box-shadow: none !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+        padding: 10px !important;
+    }
+    #btn-tema,
+    .seccion-foto,
+    .controles-matriz,
+    .btn-resolver,
+    .btn-imprimir-pdf,
+    .barra-acciones-pdf {
+        display: none !important;
+    }
+    #resultados {
+        display: block !important;
+        background: #ffffff !important;
+        color: #000000 !important;
+        border-left: 3px solid #000000 !important;
+    }
+    .bloque-paso,
+    .esquema-pl,
+    .informe-resultado,
+    .info-estudiante {
+        background: #ffffff !important;
+        color: #000000 !important;
+        border-color: #666666 !important;
+        page-break-inside: avoid;
+    }
+    .formula-linea {
+        background: #f4f4f4 !important;
+        color: #000000 !important;
+    }
+    th, td {
+        color: #000000 !important;
+        border-color: #666666 !important;
+    }
+}

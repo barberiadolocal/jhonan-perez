@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#c850f2">
+    <title>Solución - Modelo de Transporte</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/svg+xml" href="icon-192.svg">
+    <link rel="apple-touch-icon" href="icon-192.svg">
+    <link rel="stylesheet" href="styles.css">
+    <!-- Librería gratuita para leer números desde imágenes (OCR) -->
+    <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+</head>
+<body>
+    <button id="btn-tema">☀️ Encender Luz</button>
+    <div class="container">
+        <h1>Resolución de Modelo de Transporte</h1>
+        
+        <div class="info-estudiante">
+            <h2>Información del Estudiante</h2>
+            <p><strong>Nombre Completo:</strong> JHONAN ERNESTO PEREZ TORUÑO.</p>
+            <p><strong>Grupo de Clase:</strong> DI12C.</p>
+        </div>
+
+        <!-- Sección para subir foto del ejercicio -->
+        <div class="seccion-foto">
+            <h2>Cargar Ejercicio desde Imagen (Opcional)</h2>
+            <p class="texto-ayuda">Sube una foto de tu galería o pega una captura (Ctrl+V). Luego verifica los números en la tabla.</p>
+            <div class="controles-foto">
+                <input type="file" id="input-imagen" accept="image/*">
+                <button type="button" class="btn-secundario" onclick="extraerDatosDeImagen()">📷 Extraer Números</button>
+            </div>
+            <p id="estado-ocr"></p>
+            <img id="vista-previa" alt="Vista previa del ejercicio">
+        </div>
+
+        <!-- Controles para cambiar tamaño de la matriz -->
+        <h2>Matriz de Costos, Oferta y Demanda</h2>
+        <div class="controles-matriz">
+            <label>Orígenes (Filas): 
+                <input type="number" id="num-origenes" min="2" max="8" value="3" class="input-dim">
+            </label>
+            <label>Destinos (Columnas): 
+                <input type="number" id="num-destinos" min="2" max="8" value="3" class="input-dim">
+            </label>
+            <button type="button" class="btn-secundario" onclick="generarTabla()">Actualizar Tabla</button>
+        </div>
+
+        <div class="tabla-scroll">
+            <table id="tabla-entrada">
+                <!-- Se genera automáticamente con tus datos iniciales -->
+            </table>
+        </div>
+
+        <button class="btn-resolver" onclick="mostrarResultados()">Resolver Problema</button>
+
+        <div id="resultados">
+            <!-- Aquí JavaScript insertará automáticamente todos los pasos, esquema PL, matriz e informe de resultados -->
+        </div>
+    </div>
+
+    <!-- Aquí conectamos el archivo JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>

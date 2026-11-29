@@ -1,0 +1,26 @@
+{
+  "name": "Solución - Modelo de Transporte",
+  "short_name": "Transporte PL",
+  "description": "Aplicación web progresiva para resolver modelos de transporte (Esquina Noroeste, Costo Mínimo, Vogel y MODI).",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#000000",
+  "theme_color": "#c850f2",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "icon-192.svg",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
