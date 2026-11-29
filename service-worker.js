@@ -1,12 +1,10 @@
-const CACHE_NAME = "modelo-transporte-pwa-v1";
+const CACHE_NAME = "modelo-transporte-pwa-v3";
 const ASSETS_TO_CACHE = [
   "./",
-  "./index.html",
-  "./styles.css",
-  "./script.js",
-  "./manifest.json",
-  "./icon-192.svg",
-  "./icon-512.svg"
+  "index.html",
+  "styles.css",
+  "script.js",
+  "manifest.json"
 ];
 
 // Instalación: guarda los archivos esenciales en caché para uso offline
@@ -57,7 +55,7 @@ self.addEventListener("fetch", (event) => {
         })
         .catch(() => {
           if (event.request.mode === "navigate") {
-            return caches.match("./index.html");
+            return caches.match("index.html");
           }
         });
     })
